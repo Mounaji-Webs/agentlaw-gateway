@@ -1,0 +1,10 @@
+{
+  "name": "AgentLaw Gateway",
+  "short": "Gateway",
+  "tagline": "el gateway MCP y la CLI `agentlaw` de AgentLaw, en un repo propio y publicable",
+  "kind": "tool",
+  "ambito": "infra",
+  "brand": "agentlaw",
+  "color": "#E08A3C",
+  "monogram": "AG"
+}
