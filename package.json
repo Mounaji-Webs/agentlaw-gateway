@@ -1,0 +1,66 @@
+{
+  "name": "@agentlaw/gateway",
+  "version": "0.1.1",
+  "description": "The agentlaw CLI and MCP policy gateway: enforce a signed policy manifest on every tool call an AI agent makes.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "agentlaw": "dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src"
+  ],
+  "scripts": {
+    "build": "tsc -p .",
+    "typecheck": "tsc -p . --noEmit",
+    "pretest": "tsc -p .",
+    "dev": "tsx src/cli.ts",
+    "test": "node --import tsx --test \"test/**/*.test.ts\"",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "dependencies": {
+    "@agentlaw/audit": "0.1.1",
+    "@agentlaw/core": "0.1.1",
+    "@agentlaw/sink-supabase": "0.1.1",
+    "@modelcontextprotocol/sdk": "^1.25.2",
+    "yaml": "^2.7.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Mounaji-Webs/agentlaw-gateway.git"
+  },
+  "homepage": "https://github.com/Mounaji-Webs/agentlaw-gateway#readme",
+  "bugs": "https://github.com/Mounaji-Webs/agentlaw-gateway/issues",
+  "keywords": [
+    "ai-agents",
+    "security",
+    "policy",
+    "mcp",
+    "governance",
+    "agentlaw",
+    "cli",
+    "gateway",
+    "model-context-protocol"
+  ],
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "tsx": "^4.20.0",
+    "typescript": "^5.8.0"
+  }
+}
